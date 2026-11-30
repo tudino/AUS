@@ -1,0 +1,12 @@
+FROM httpd:2.4
+
+RUN sed -i \
+    -e 's/^#LoadModule proxy_module/LoadModule proxy_module/' \
+    -e 's/^#LoadModule proxy_http_module/LoadModule proxy_http_module/' \
+    /usr/local/apache2/conf/httpd.conf
+
+COPY apache.conf /usr/local/apache2/conf/extra/apache.conf
+
+RUN echo "Include conf/extra/apache.conf" >> /usr/local/apache2/conf/httpd.conf
+
+COPY frontend/ /usr/local/apache2/htdocs/

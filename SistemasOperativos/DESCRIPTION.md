@@ -1,5 +1,4 @@
 Trabajo Practico Final - Contenedores Docker
-Complejidad: Baja
 
 Descripcion
 Realizar una aplicacion web con FastApi que sirva un frontend en vanilla js. 

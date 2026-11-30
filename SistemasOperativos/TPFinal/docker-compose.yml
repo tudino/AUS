@@ -1,10 +1,26 @@
 name: proyecto-biblioteca
 services:
-  webapp:
-    build: .
-    container_name: biblioteca-web
+  apache:
+    build:
+      context: .
+      dockerfile: Dockerfile.apache
+    image: biblioteca-apache:latest
+    container_name: biblioteca-apache
     ports:
-      - "8000:8000"
+      - "8000:80"
+    depends_on:
+      - fastapi
+    networks:
+      - app-network
+
+  fastapi:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    image: biblioteca-fastapi:latest
+    container_name: biblioteca-fastapi
+    ports:
+      - "8080:8080"
     env_file:
       - .env
     depends_on:

@@ -1,7 +1,6 @@
-"""Datos iniciales para popular la base de datos en la primera ejecución.
-
-Contiene libros de informática, sistemas operativos y programación. La función
-`seed_books` inserta estos documentos únicamente cuando la colección está vacía.
+"""
+Contiene libros de informática, sistemas operativos y programación. 
+La función `seed_books` inserta estos documentos únicamente cuando colección está vacía.
 """
 
 SEED_BOOKS = [
@@ -465,14 +464,3 @@ SEED_BOOKS = [
         "costo": 40.00,
     },
 ]
-
-
-async def seed_books(collection) -> int:
-    """Inserta los libros iniciales solo si la colección está vacía.
-
-    Devuelve la cantidad de documentos insertados (0 si ya había datos).
-    """
-    if await collection.count_documents({}) > 0:
-        return 0
-    result = await collection.insert_many(SEED_BOOKS, ordered=False)
-    return len(result.inserted_ids)
