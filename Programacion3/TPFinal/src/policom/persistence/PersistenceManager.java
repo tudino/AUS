@@ -34,6 +34,7 @@ public class PersistenceManager {
     private final String serverVersion;
 
     public PersistenceManager(Path directory) throws IOException {
+    	System.out.println("Persistence path: " + directory.toAbsolutePath());
         this(directory, PERSISTENCE_VERSION);
     }
     

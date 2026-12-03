@@ -6,7 +6,11 @@ import policom.sdk.Server;
 public class ServerMain {
 
     public static void main(String[] args) throws IOException {
-        Server server = new Server(new ServerConfig(5000));
+    	ServerConfig config = new ServerConfig();
+    	config.setPort(5000);
+    	config.setPersistenceEnabled(true);
+    	   
+        Server server = new Server(config);
 
         try {
             server.start();

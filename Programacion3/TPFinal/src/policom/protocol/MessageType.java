@@ -22,6 +22,6 @@ public enum MessageType {
     PING,
     PONG,
 
-    // Recepcion de mensajes en un canal suscrito
+    // Recepcion de mensajes en un topico suscrito
     SUBSCRIPTION_EVENT
 }

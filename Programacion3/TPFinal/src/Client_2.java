@@ -6,27 +6,21 @@ public class Client_2 {
     public static void main(String[] args) throws Exception {
         Client client = new Client("localhost", 5000);
 
+        System.out.println("Conectando cliente 2");
         client.connect();
 
-        client.getSubscriber().subscribe("news", message ->
-            System.out.println("Client 2 received: " + message)
+        // Suscribir a un topico
+        client.getSubscriber().subscribe("topico1", message ->
+            System.out.println("Message received: " + message)
         );
 
-        System.out.println("Client 2 connected");
+        // Publicar en un topico
+        client.getPublisher().publish("topico1", "Publicando en topico1");
 
-        //client.getPublisher().publish("news", "Hello from Client 2!");
-        
-        
-        KeyValueClient kv = client.getKeyValueClient();
-        System.out.println(kv.get("hola"));
-        System.out.println(kv.get("uno"));
-        System.out.println(kv.get("dos"));
-        System.out.println(kv.get("tres"));
-        
         while (client.isConnected()) {
-        	// is alive
+            // mantiene la conexion para recibir mensajes
         }
-        
-        System.out.println("Bye Client 2");
+
+        System.out.println("El cliente 2 se ha desconectado");
     }
 }

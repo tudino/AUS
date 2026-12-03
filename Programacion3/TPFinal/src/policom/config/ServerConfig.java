@@ -11,7 +11,7 @@ public class ServerConfig {
     private int port;
     private boolean persistenceEnabled = false;
     private Path persistencePath = null;
-    private int keyValueTTL = 0;
+    private int keyValueTTL = 0; // seconds
 
     public ServerConfig() {
         this(DEFAULT_PORT);
@@ -25,6 +25,10 @@ public class ServerConfig {
         this.port = port;
     }
 
+    public void setPort(int port) {
+    	this.port = port;
+    }
+    
     public int getPort() {
         return port;
     }

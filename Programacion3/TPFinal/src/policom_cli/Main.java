@@ -21,32 +21,51 @@ public class Main {
         }
 
         Client client = new Client(host, port);
+        CommandHandler handler = new CommandHandler(client);
 
-        try {
-            client.connect();
-            System.out.println("Connected to PoliCOM on port " + port);
+        try (Scanner scanner = new Scanner(System.in)) {
 
-            CommandHandler handler = new CommandHandler(client);
-            
-            try (Scanner scanner = new Scanner(System.in)) {
+            boolean connected = false;
 
-	            while (true) {
-	                String command = scanner.nextLine();
-	
-	                if (command.equalsIgnoreCase("EXIT")) {
-	                    break;
-	                }
-	                
-	                handler.execute(command);
-	            }
-	
-	            client.disconnect();
-	            System.out.println("Disconnected");
-            } catch (Exception e) {
-                System.out.println("Application error: " + e.getMessage());
-            } 
-        } catch (IOException e) {
-            System.out.println("Connection error: " + e.getMessage());
+            while (true) {
+
+                if (!connected) {
+                    try {
+                        client.connect();
+                        connected = true;
+                        System.out.println("Connected to PoliCOM on port " + port);
+                    } catch (IOException e) {
+                        System.out.println("Connection failed. Retrying in 3 seconds...");
+                        Thread.sleep(3000);
+                        continue;
+                    }
+                }
+
+                String command = scanner.nextLine();
+
+                if (command.equalsIgnoreCase("EXIT")) {
+                    break;
+                }
+
+                try {
+                    handler.execute(command);
+                } catch (Exception e) {
+                    System.out.println("Application error: " + e.getMessage());
+                }
+
+                if (!client.isConnected()) {
+                    connected = false;
+                    System.out.println("Connection lost. Waiting for reconnection...");
+                }
+            }
+
+            client.disconnect();
+            System.out.println("Disconnected");
+
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } catch (Exception e) {
+            System.out.println("Application error: " + e.getMessage());
         }
     }
 }

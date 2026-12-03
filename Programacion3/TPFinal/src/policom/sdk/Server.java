@@ -23,7 +23,7 @@ public class Server {
             throw new IllegalArgumentException("Config cannot be null");
         }
 
-        this.brokerServer = new BrokerServer(config.getPort());
+        this.brokerServer = new BrokerServer(config);
     }
 
     public void start() throws IOException {
