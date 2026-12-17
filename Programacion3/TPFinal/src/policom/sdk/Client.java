@@ -77,7 +77,7 @@ public class Client {
 
         while (connectionManager.isConnected() && (pending = pendingMessagesQueue.poll()) != null) {
             try {
-                publisher.send(pending.getTopic(), pending.getMessage());
+                publisher.publish(pending.getTopic(), pending.getMessage());
             } catch (IOException e) {
                 pendingMessagesQueue.requeue(pending);
                 break;

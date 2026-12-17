@@ -43,7 +43,7 @@ public class Publisher {
         send(topic, message);
     }
 
-    void send(String topic, String message) throws IOException {
+    private void send(String topic, String message) throws IOException {
         try {
             Message response = connectionManager.sendRequest(
                 MessageType.PUBLISH,

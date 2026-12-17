@@ -63,7 +63,7 @@ public class Subscriber {
         }
     }
 
-    void notify(Message message) throws IOException {
+    public void notify(Message message) throws IOException {
         try {
             String[] fields = Message.decodePayload(message.getPayload(), 2);
 
