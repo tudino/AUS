@@ -40,3 +40,12 @@ transaction {
   y = 5;
   z = x / y;    // sin fallos, actualiza el estado
 } 
+
+
+
+Comentarios de retroalimentación	
+- Solo que el azúcar sintáctico debe ser un if sin else 
+
+
+
+
